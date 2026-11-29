@@ -3,7 +3,7 @@
   'use strict';
 
   var Core = window.VCore, SEASONS = window.VERDICT_SEASONS, $app = document.getElementById('app');
-  var APP_VERSION = '1.0.3';
+  var APP_VERSION = '1.1.0';
   var LS = 'verdict:v1:';
 
   /* ───────────── utilitaires ───────────── */
@@ -222,7 +222,7 @@
     clear(elDrawer);
     if (!(UI.drawer && isWide())) return;
     elDrawer.append(
-      h('div', { class: 'carnet-tabs', style: 'justify-content:space-between;background:var(--ink);color:#f6e8b8' },
+      h('div', { class: 'carnet-tabs', style: 'justify-content:space-between;background:var(--panel3);color:#f6e8b8' },
         h('b', { text: '📝 Carnet' }),
         h('span', null,
           h('button', { class: 'btn small ghost', style: 'color:#f6e8b8;box-shadow:inset 0 0 0 2px #7a6430', text: UI.full ? '⤡ Réduire' : '⤢ Agrandir', onclick: function () { UI.full = !UI.full; renderShell(); } }), ' ',

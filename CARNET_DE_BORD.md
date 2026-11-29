@@ -25,3 +25,11 @@ Journal des opérations, du plus récent au plus ancien. À relire pour savoir o
 
 - Interrogatoires jugés peu fournis par le testeur : 4 questions au départ, peu de questions annexes trouvées. Les questions verrouillées ne sont pas signalées au joueur. À trancher : signaler les verrous, ajouter des questions, ou les deux.
 - Faut-il aussi dévoiler progressivement la liste des suspects dans « Accuser » ?
+
+## 2026-11-29 — 1.1.0 : nouvelle identité visuelle « Papier sombre » (mode sombre)
+
+- Palette B : fond #1C1814, surfaces #2A241D / #342C23, bordures #3A3228, texte #F2E8D8, texte secondaire #A89880, accent #F08A4B.
+- Polices : Iowan Old Style / Palatino (inchangé) (polices système d'iOS, aucune police chargée depuis le réseau : l'app reste locale et hors ligne).
+- Couleurs : bloc `:root` de `css/style.css` (`--bg`, `--panel`, `--ink`, `--gold`…).
+- Les cartes parchemin claires deviennent des surfaces sombres (texte clair) ; l'or devient l'orange de la palette. Les boutons orange gardent un texte foncé.
+- Vérifié par captures navigateur (390×844, mode sombre) : aucune erreur de script. Rendu réel sur iPhone / iPad Pro à valider par l'auteur.

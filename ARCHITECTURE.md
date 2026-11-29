@@ -37,3 +37,19 @@ Dossier · Scènes · Interroger · Savoirs · Pièces · Carnet (notes, chronol
 1. Mettre à jour `APP_VERSION` (`js/app.js`) et `VERSION` (`sw.js`).
 2. Lancer `node auteur/verifier.mjs`.
 3. Verser sur `main`. Sur l'appareil : Réglages → Mettre à jour.
+
+## Identité visuelle (1.1.0, 2026-11-29)
+
+Palette « Papier sombre » (mode sombre uniquement, iPhone et iPad Pro toujours en sombre).
+
+| Rôle | Valeur |
+|---|---|
+| Fond | #1C1814 |
+| Surfaces | #2A241D / #342C23 |
+| Bordures | #3A3228 |
+| Texte | #F2E8D8 |
+| Texte secondaire | #A89880 |
+| Accent | #F08A4B |
+
+Emplacement : bloc `:root` de `css/style.css` (`--bg`, `--panel`, `--ink`, `--gold`…).
+Polices : Iowan Old Style / Palatino (inchangé) (système iOS, rien n'est chargé depuis le réseau).
