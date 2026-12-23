@@ -53,3 +53,7 @@ Palette « Papier sombre » (mode sombre uniquement, iPhone et iPad Pro toujours
 
 Emplacement : bloc `:root` de `css/style.css` (`--bg`, `--panel`, `--ink`, `--gold`…).
 Polices : Iowan Old Style / Palatino (inchangé) (système iOS, rien n'est chargé depuis le réseau).
+
+## Cache partagé entre applications
+
+Toutes les applications du compte partagent la même origine GitHub Pages. `sw.js` ne doit donc effacer que ses propres anciens caches (préfixe `verdict-`), jamais ceux des autres.
