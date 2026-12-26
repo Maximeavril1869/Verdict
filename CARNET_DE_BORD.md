@@ -39,3 +39,7 @@ Journal des opérations, du plus récent au plus ancien. À relire pour savoir o
 1. Cause : tous les jeux partagent la même adresse GitHub Pages, donc le même espace de caches. À l'activation, `sw.js` effaçait tous les caches sauf le sien, y compris ceux des autres applications, qui ne s'ouvraient alors plus hors ligne.
 2. `sw.js` n'efface plus que les caches dont le nom commence par `verdict-`.
 3. `APP_VERSION` 1.1.1, `VERSION` v1.1.1.
+
+## 2026-12-26 — 1.1.2 : plus de zoom au double appui
+
+- Correction : un double appui zoomait l’écran sur iPhone. `touch-action: manipulation` posé sur tous les éléments, et garde sur `touchend` (le second appui est rejoué en clic).
