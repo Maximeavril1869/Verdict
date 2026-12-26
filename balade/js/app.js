@@ -27,7 +27,7 @@ var App = (function () {
     await Carte.prepare(); $('reprendre').hidden = !r; $('nouveau').textContent = r ? 'Recommencer' : 'Commencer'; $('nouveau').className = r ? '' : 'gros'; $('charge').hidden = true; $('menuT').hidden = false; Object.keys(Donnees.LIEUX).forEach((n, i) => setTimeout(() => precharge(n), i * 250)); if (Etat.E.fin && r) $('reprendre').textContent = 'Revoir le verdict';
     let sur = 0; $('nouveau').addEventListener('click', () => { if (r && !sur++) { $('nouveau').textContent = 'Tout effacer ?'; return; } commence(true); }); $('reprendre').addEventListener('click', () => commence(false));
     $('sortir').addEventListener('click', sort); $('chercher').addEventListener('click', () => { if (!occupe()) Lieu.cherche(); }); const vide = () => { fileA = []; $('bandeau').hidden = true; }; $('carnetB').addEventListener('click', vide); $('deducB').addEventListener('click', vide); $('carnetB').addEventListener('click', () => { if (!occupe()) Carnet.ouvre('pieces'); }); $('deducB').addEventListener('click', () => { if (!occupe()) Carnet.ouvre('deduc'); });
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => {}); addEventListener('pagehide', () => Etat.sauve());
+    if ('serviceWorker' in navigator) { const avant = navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (avant && !$('titre').hidden) location.reload(); }); navigator.serviceWorker.register('../sw.js').catch(() => {}); } addEventListener('pagehide', () => Etat.sauve());
   }
   return { occupe, entre, sort, piece, alerte, apres, demarre };
 })();

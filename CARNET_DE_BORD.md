@@ -4,7 +4,7 @@ Journal des opérations, du plus récent au plus ancien. À relire pour savoir o
 
 ## État actuel
 
-- Version en ligne : **2.0.0** (enquête complète en balade)
+- Version en ligne : **2.0.1** (enquête complète en balade)
 - Saison 1 (Antiquité) : 1 affaire, *Le scellé de Ptah* (Memphis, vers 1254 av. J.-C.). Saisons 2 à 6 : à écrire.
 - En attente de retours de test sur les interrogatoires (voir « Points ouverts »).
 
@@ -81,3 +81,8 @@ Vérifié : `node --test tests/balade.test.js` (10 sur 10), dont 4 000 conversat
 Non vérifié : vrai appareil, sons, difficulté ressentie.
 
 À suivre : retours de Maxime ; supprimer le code de l'ancienne version ; prochaine affaire à écrire.
+
+## 2026-12-27 — 2.0.1 : mise à jour fiable
+
+- `sw.js` pouvait remplir le nouveau cache avec d'anciens fichiers gardés dix minutes par le navigateur : l'installation les redemande maintenant au serveur.
+- L'écran titre se recharge tout seul quand une nouvelle version est prête.

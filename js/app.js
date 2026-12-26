@@ -3,7 +3,7 @@
   'use strict';
 
   var Core = window.VCore, SEASONS = window.VERDICT_SEASONS, $app = document.getElementById('app');
-  var APP_VERSION = '2.0.0';
+  var APP_VERSION = '2.0.1';
   var LS = 'verdict:v1:';
 
   /* ───────────── utilitaires ───────────── */
