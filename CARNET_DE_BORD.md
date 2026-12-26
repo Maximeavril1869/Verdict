@@ -4,7 +4,7 @@ Journal des opérations, du plus récent au plus ancien. À relire pour savoir o
 
 ## État actuel
 
-- Version en ligne : **1.2.0** (jeu d’origine + essai « en balade »)
+- Version en ligne : **2.0.0** (enquête complète en balade)
 - Saison 1 (Antiquité) : 1 affaire, *Le scellé de Ptah* (Memphis, vers 1254 av. J.-C.). Saisons 2 à 6 : à écrire.
 - En attente de retours de test sur les interrogatoires (voir « Points ouverts »).
 
@@ -64,3 +64,20 @@ Non vérifié : vrai appareil, écoute des sons.
 
 À suivre, après validation de l'essai par Maxime :
 - Lieux restants : réserve à bière, maison des scribes, jardin du lac ; personnages Pa, Dedi, Hori, Néferet, Khay, Mérou, Abi ; accusation et fins ; puis remplacement de l'ancienne version.
+
+## 2026-12-27 — 2.0.0 : l'enquête complète en balade
+
+Essai 1.2.0 aimé par Maxime (« J'aime bien »), d'où la suite. **Il n'a pas encore résolu l'affaire : ne rien lui dévoiler.**
+
+Fait :
+- Sept lieux : réserve à bière (Pa), maison des scribes (Mérou), jardin du lac (Dedi), maison de purification (Hori), salle des chanteuses (Néferet), greniers (Khay), étal d'Abi. Restent fermés, sans rien d'utile : salle du culte, Maison de Vie, cuisines.
+- Interrogatoires repris de l'affaire d'origine, plus, pour chacun : une entrée en matière à choix, un ton à trouver, une façon de tout perdre. Montrer une pièce sans rapport use la patience ; à la quatrième, la personne se ferme.
+- Quatre nouvelles observations (Mérou, Néferet, Khay, Hori), ostracon à reconstituer, six déductions de plus, savoirs et trois indices dans le carnet.
+- Accusation définitive (qui, pourquoi, comment, trois preuves), verdict, mot de la fin selon le caractère et les promesses de Nakht.
+- L'accueil mène à la version en balade. L'ancienne n'apparaît plus que si une partie y était en cours.
+- Une partie commencée dans l'essai se reprend.
+
+Vérifié : `node --test tests/balade.test.js` (10 sur 10), dont 4 000 conversations au hasard et la preuve que l'affaire reste résoluble même si tout le monde se tait ; `tests/balade_e2e.py`, enquête complète sur quatre écrans jusqu'au verdict (bonne accusation et erreur judiciaire).
+Non vérifié : vrai appareil, sons, difficulté ressentie.
+
+À suivre : retours de Maxime ; supprimer le code de l'ancienne version ; prochaine affaire à écrire.

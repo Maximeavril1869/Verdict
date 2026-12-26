@@ -12,9 +12,9 @@ Application web installable (PWA), pensée pour iPad Pro 11" (paysage et portrai
 - Trois indices optionnels. Rejeu possible sans indice.
 - Le bouton « Signaler une incohérence » prépare un rapport à me transmettre.
 
-## En balade (essai)
+## Jouer
 
-Depuis l’accueil, « En balade (essai) » : la même affaire, à pied dans le temple. On touche l’endroit où aller, ou on garde le doigt posé.
+On incarne Nakht, scribe déchu. On marche dans le temple (toucher l’endroit où aller, ou garder le doigt posé), on entre dans les lieux, on fouille, on interroge, on montre ses pièces. Les choix sont définitifs. On accuse une seule fois, depuis le carnet.
 
 ## Installer sur iPad / iPhone
 

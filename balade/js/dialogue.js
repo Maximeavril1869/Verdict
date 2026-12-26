@@ -4,8 +4,8 @@ var Dialogue = (function () {
   const el = document.getElementById('dialogue'); let ouvert = false, mil = null, file = [], noeud = null, resolu = null, pret = false, tm = null, texte = '', gensDit = null, ligne = null;
   const N = Donnees.N;
   function lance(n, o) { mil = o && o.milieu !== undefined ? o.milieu : null; ouvert = true; document.body.classList.add('parle'); joue(n); return new Promise(ok => { resolu = ok; }); }
-  function ferme() { ouvert = false; mil = null; ligne = null; el.hidden = true; el.innerHTML = ''; document.body.classList.remove('parle'); Etat.sauve(); Lieu.zones && App.apres(); const r = resolu; resolu = null; if (r) r(); }
-  function joue(n) { if (!n) return ferme(); let q = N[n]; if (q.si) for (const [c, v] of q.si) if (Etat.cond(c)) return joue(v); noeud = q; file = (q.d || []).slice(); suite(); }
+  function ferme() { gensDit = null; ouvert = false; mil = null; ligne = null; el.hidden = true; el.innerHTML = ''; document.body.classList.remove('parle'); Etat.sauve(); Lieu.zones && App.apres(); const r = resolu; resolu = null; if (r) r(); }
+  function joue(n) { if (!n) return ferme(); let q = typeof n === 'object' ? n : N[n]; if (q.si) for (const [c, v] of q.si) if (Etat.cond(c)) return joue(v); noeud = q; file = (q.d || []).slice(); suite(); }
   function gagne(L) { for (const g of L) App.piece(g.piece); }
   function suite() {
     if (file.length) { ligne = file.shift(); return montre(ligne); }
@@ -14,18 +14,19 @@ var Dialogue = (function () {
   }
   const ech = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   function cadre(qui, h, corps, nom) {
-    const pens = qui === '', lampe = Lieu.id === 'archives'; if (qui && qui !== 'nakht') gensDit = [qui, h];
-    const vis = qui ? Figures.buste(qui, h, lampe ? 'fLampe' : 'fAube') : ''; el.className = (pens ? 'pensee' : qui === 'nakht' ? 'droite' : 'gauche'); el.hidden = false;
+    const pens = qui === '', fond = (Donnees.LIEUX[Lieu.id] || {}).fond || 'fAube'; if (qui && qui !== 'nakht') gensDit = [qui, h];
+    const vis = qui ? Figures.buste(qui, h, fond) : ''; el.className = (pens ? 'pensee' : qui === 'nakht' ? 'droite' : 'gauche'); el.hidden = false;
     el.innerHTML = (vis ? `<div class="visage">${vis}</div>` : '') + `<div class="cadre">${nom ? `<div class="nom">${nom}</div>` : ''}${corps}</div>`;
   }
   function montre([q, t, h]) { cadre(q, h, `<div class="txt"></div><div class="suite" aria-hidden="true"></div>`, q ? Donnees.GENS[q] : ''); const z = el.querySelector('.txt'); texte = t; pret = false; let i = 0; clearInterval(tm); z.innerHTML = `<span></span><span class="reste">${ech(t)}</span>`; const [a, b] = z.children; if (q) Son.voix(q); tm = setInterval(() => { i += 2; a.textContent = t.slice(0, i); b.textContent = t.slice(i); if (i >= t.length) finit(); }, 22); }
   function finit() { clearInterval(tm); pret = true; const z = el.querySelector('.txt'); if (z) z.textContent = texte; el.classList.add('pret'); }
   function montreChoix() {
-    const L = Etat.choix(noeud.choix), d = ligne; ligne = null; pret = false; clearInterval(tm); const qui = gensDit && (noeud.choix === N.s_hub.choix || noeud.choix === N.p_hub.choix || d && d[0]) ? gensDit : null, deb = d ? `<div class="txt rappel">${ech(d[1])}</div>` : '';
+    const L = Etat.choix(noeud.choix), d = ligne; ligne = null; pret = false; clearInterval(tm); const qui = gensDit && (mil !== null) ? gensDit : null, deb = d && (!d[0] || d[0] !== 'nakht') ? `<div class="txt rappel">${ech(d[1])}</div>` : '';
     cadre(qui && Lieu.id && !(d && d[0] === '' && !qui) && mil !== null ? qui[0] : '', qui ? qui[1] : '', deb + `<div class="choix${L.length > 4 ? ' dense' : ''}">${L.map((c, i) => `<button data-i="${i}">${ech(c.t)}${c.ton ? `<i>${c.ton}</i>` : ''}</button>`).join('')}</div>`, qui && mil !== null ? Donnees.GENS[qui[0]] : ''); el.classList.add('attend');
     el.querySelectorAll('button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); choisit(L[+b.dataset.i]); }));
   }
-  async function choisit(c) { Son.touche(); if (c.obs) { el.hidden = true; const r = await Observation.ouvre(c.obs); if (r) Etat.E.f[c.une] = 1; ligne = null; return joue(c.v); } if (c.une) Etat.E.f[c.une] = 1; gagne(Etat.effets(c.fx)); Etat.sauve(); joue(c.v); }
+  function liste(t, L, f, retour, cl) { const [q, h] = gensDit; cadre(q, h, `<div class="txt rappel">${t}</div><div class="choix ${cl}">${L.map(([k, n]) => `<button data-k="${k}">${ech(n)}</button>`).join('')}<button data-k="">Revenir</button></div>`, Donnees.GENS[q]); el.classList.add('attend'); el.querySelectorAll('.choix button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); Son.touche(); ligne = null; joue(b.dataset.k ? f(b.dataset.k) : retour); })); }
+  async function choisit(c) { Son.touche(); if (c.montrer) return liste('Quelle pièce ?', Etat.E.pieces.map(p => [p, Donnees.PIECES[p][0]]), p => Affaire.montre(c.montrer, p, Etat.E), c.v, 'pieces'); if (c.avis) return liste('Sur qui ?', Object.keys(Affaire.CAS.gens[c.avis].avis).map(k => [k, Affaire.NOMS[k]]), k => Affaire.avis(c.avis, k, Etat.E), c.v, 'noms'); if (c.obs) { el.hidden = true; const r = await Observation.ouvre(c.obs); if (r) Etat.E.f[c.une] = 1; ligne = null; return joue(c.v); } if (c.une) Etat.E.f[c.une] = 1; gagne(Etat.effets(c.fx)); Etat.sauve(); joue(c.v); }
   el.addEventListener('click', () => { if (el.classList.contains('attend')) return; if (!pret) finit(); else { Son.touche(); suite(); } });
   addEventListener('keydown', e => { if (ouvert && !el.hidden && (e.key === ' ' || e.key === 'Enter') && !el.classList.contains('attend')) { e.preventDefault(); el.click(); } });
   return { lance, milieu: () => mil, get ouvert() { return ouvert; }, vite: () => { if (!pret) finit(); } };
@@ -67,4 +68,18 @@ var Coffret = (function () {
     el.querySelector('[data-r=ouvrir]').addEventListener('click', () => { if (Etat.coffretOuvert(K, E.coffret)) { Son.ouvre(); el.classList.add('ouvert'); setTimeout(() => { fin(); Dialogue.lance('e_coffret_ok'); }, 900); } else { Son.rate(); el.classList.remove('non'); void el.offsetWidth; el.classList.add('non'); p.textContent = 'Le couvercle ne bouge pas.'; } });
   }
   return { ouvre, SIGNE };
+})();
+/* Ostracon brisé : neuf éclats à remettre dans le bon sens. */
+var Eclats = (function () {
+  'use strict';
+  const el = document.getElementById('plein'), DEP = [1, 3, 2, 2, 1, 3, 3, 2, 1];
+  const DESSIN = `<rect width="300" height="300" fill="#e9dfc6"/><g fill="none" stroke="#2a1a24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M78 250 h150 M88 250 v-22 h130 v22 M98 228 v-20 h110 v20"/><path d="M104 239 h98 M112 218 h82" stroke-width="3"/><path d="M112 206 C84 172 104 126 150 126 C190 126 222 150 232 190 C206 190 190 208 150 208 C136 208 122 208 112 206Z"/><path d="M196 150 l30 -10 l16 14 M200 166 l40 4 M136 208 v14 M160 208 v14" stroke-width="4"/><path d="M118 142 C104 118 108 100 96 86 M142 128 C134 108 132 98 122 82"/><path d="M96 86 C70 92 44 98 32 88 C26 78 40 66 62 60 C84 48 112 52 122 82"/><path d="M84 54 C76 34 78 20 86 12 C96 22 98 38 98 50 M106 54 C106 34 114 22 124 18 C128 32 122 48 114 60"/><path d="M38 82 q10 6 22 2" stroke-width="3"/><path d="M196 30 l14 22 l14 -22 M210 52 v14 M236 34 h34 M236 46 h26 M236 58 h34 M190 84 h78" stroke="#a83a34" stroke-width="4"/></g><circle cx="78" cy="70" r="4.6" fill="#2a1a24"/><circle cx="40" cy="80" r="2.6" fill="#2a1a24"/>`;
+  function ouvre() {
+    const E = Etat.E; if (!E.eclats) E.eclats = DEP.slice(); el.hidden = false; el.className = 'cof ecl'; const T = [...Array(9)].map((_, i) => E.eclats[i]);
+    el.innerHTML = `<div class="grille">${T.map((_, i) => `<svg data-i="${i}" viewBox="${i % 3 * 100} ${(i / 3 | 0) * 100} 100 100">${DESSIN}</svg>`).join('')}</div><p class="aide">Quelqu’un l’a brisé, puis recollé n’importe comment. Touche un éclat pour le tourner.</p><div class="pied"><button data-r="non">Laisser</button></div>`;
+    const maj = () => el.querySelectorAll('.grille svg').forEach((s, i) => { s.style.transform = `rotate(${T[i] * 90}deg)`; }); maj(); let fini = false; const fin = () => { el.hidden = true; el.innerHTML = ''; Etat.sauve(); };
+    el.querySelectorAll('.grille svg').forEach((s, i) => s.addEventListener('click', () => { if (fini) return; T[i]++; E.eclats[i] = T[i] % 4; Son.disque(); maj(); if (E.eclats.every(v => v === 0)) { fini = true; Son.ouvre(); el.classList.add('entier'); setTimeout(() => { fin(); Dialogue.lance('e_caricature_ok'); }, 1300); } }));
+    el.querySelector('[data-r=non]').addEventListener('click', () => { fin(); App.apres(); });
+  }
+  return { ouvre, DEP };
 })();

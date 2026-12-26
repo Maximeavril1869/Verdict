@@ -121,8 +121,7 @@ var Donnees = (function () {
     e_coffret_ok: { d: [['', 'Un déclic, sec comme un os. Dedans, un seul objet : un éclat de calcaire griffonné en hâte. « Parcelle du Canal, trois aroures, attribuées à tort au culte de Ptahmose. Cadastre royal : terre de la maison de Ptah. Usufruit versé depuis six ans à la veuve… »'], ['', 'Le reste est brisé. Il l’avait mis sous clé. Il savait donc que ça valait quelque chose.']], fx: ['p:ostracon'], fin: 1 },
     e_coffret_vide: { d: [['', 'Le coffret est ouvert, et vide. J’ai l’éclat de calcaire sur moi.']], fin: 1 },
     /* ---------------- divers ---------------- */
-    intro: { d: [['', 'Memphis, an 26 de Ramsès. Deuxième mois de Peret, vingtième jour.'], ['', 'J’étais scribe au tribunal du vizir. Il y a cinq ans, j’ai rédigé le rapport qui a envoyé Iry, un cordonnier, aux carrières de Tourah. Il était innocent. Quand on l’a su, il était mort.'], ['', 'On m’a brisé la palette devant tout le monde. Je l’ai gardée, en morceaux.'], ['', 'Cette nuit, Ipy, scribe en chef du temple de Ptah, est mort dans une salle scellée. Le vizir m’a fait chercher à l’aube. Il n’a dit qu’une phrase : « Cette fois, sois sûr. »']], fin: 1 },
-    fin: { d: [['', 'La réserve, les scribes, les greniers, le jardin du lac : derrière chaque porte, quelqu’un attend que je parte. Je ne vais pas partir.'], ['', 'Fin de l’essai. Le reste du temple ouvrira dans la version complète. Tu peux continuer à te promener et à fouiller.']], fin: 1 }
+    intro: { d: [['', 'Memphis, an 26 de Ramsès. Deuxième mois de Peret, vingtième jour.'], ['', 'J’étais scribe au tribunal du vizir. Il y a cinq ans, j’ai rédigé le rapport qui a envoyé Iry, un cordonnier, aux carrières de Tourah. Il était innocent. Quand on l’a su, il était mort.'], ['', 'On m’a brisé la palette devant tout le monde. Je l’ai gardée, en morceaux.'], ['', 'Cette nuit, Ipy, scribe en chef du temple de Ptah, est mort dans une salle scellée. Le vizir m’a fait chercher à l’aube. Il n’a dit qu’une phrase : « Cette fois, sois sûr. »']], fin: 1 }
   };
   /* ---- lieux peints : zones [x, y, largeur, hauteur], arrêt en x ---- */
   const LIEUX = {
@@ -167,7 +166,6 @@ var Donnees = (function () {
   const PASSANTS = [
     { i: 'pretre', x: 18, y: 11, r: 3, t: ['Que Ptah t’accorde des yeux, puisque tu viens regarder.', 'Nous brûlerons de l’encens pour Ipy pendant soixante-dix jours.'] },
     { i: 'pretre2', x: 28, y: 9, r: 3, t: ['Une mort dans la maison du dieu. Il faudra tout laver, du seuil jusqu’au toit.'] },
-    { i: 'jardinier', x: 11, y: 24, r: 2, t: ['Marche sur l’allée, pas sur mes fleurs.', 'Le jardin voit tout. Il ne répète rien. Moi non plus.'] },
     { i: 'enfant', x: 35, y: 22, r: 4, t: ['C’est toi, le scribe à la palette cassée ?', 'Je peux la voir ?'] },
     { i: 'ouvrier', x: 32, y: 8, r: 2, t: ['Khay ? Il crie depuis qu’il a une bouche. Ça ne veut rien dire.'] },
     { i: 'servante', x: 38, y: 17, r: 2, t: ['Du pain frais, Seigneur ? Non ? Plus personne n’a faim, ici, ce matin.'] },

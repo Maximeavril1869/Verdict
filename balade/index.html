@@ -11,7 +11,7 @@
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<script>window.APP_VERSION = '1.2.0';</script>
+<script>window.APP_VERSION = '2.0.0';</script>
 <script>
 /* Pas de zoom au double appui ni au pincement. */
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
@@ -27,14 +27,19 @@ document.addEventListener('dblclick', function (e) { e.preventDefault(); });
 <div id="dialogue" hidden></div>
 <div id="plein" hidden></div>
 <div id="carnet" hidden></div>
+<div id="verdict" hidden></div>
 <div id="bandeau" hidden role="status"></div>
 <div id="titre"><div id="portrait"></div><div class="t"><small>Saison 1 · L’Antiquité</small><h1>Le scellé de Ptah</h1><p>Memphis, vers 1254 av. J.-C. Une enquête de Nakht.</p><p id="charge">Chargement…</p><div id="menuT" hidden><button id="reprendre" class="gros">Reprendre</button><button id="nouveau">Commencer</button><a href="../">Retour à Verdict</a></div><small id="ver"></small></div></div>
+<script src="../js/core.js"></script>
+<script src="../saisons/s1/affaire1.js"></script>
 <script src="js/carte_data.js"></script>
 <script src="js/donnees.js"></script>
+<script src="js/affaire.js"></script>
 <script src="js/etat.js"></script>
 <script src="js/figures.js"></script>
 <script src="js/son.js"></script>
 <script src="js/dialogue.js"></script>
+<script src="js/verdict.js"></script>
 <script src="js/carnet.js"></script>
 <script src="js/carte.js"></script>
 <script src="js/lieu.js"></script>

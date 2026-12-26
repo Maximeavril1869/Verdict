@@ -3,13 +3,13 @@ var Carte = (function () {
   'use strict';
   const T = 24, cv = document.getElementById('carte'), cx = cv.getContext('2d'); let W = 0, H = 0, ech = 3, img = {}, actif = false, last = 0, tps = 0;
   const h = { x: 22.5, y: 39.5, d: 'b', p: 0, m: 0 }; let chemin = null, cible = null, tenu = null, touches = {}, gens = [], bulle = null, repere = null, arrivee = null;
-  const NOMS = ['nakht', 'senou', 'pentaour', 'pretre', 'pretre2', 'chanteuse', 'jardinier', 'enfant', 'ouvrier', 'scribe', 'garde', 'servante'];
+  const NOMS = ['nakht', 'senou', 'pentaour', 'pretre', 'pretre2', 'chanteuse', 'jardinier', 'enfant', 'ouvrier', 'scribe', 'garde', 'servante', 'marchand'];
   const mur = (x, y) => x < 0 || y < 0 || x >= CARTE.l || y >= CARTE.h || CARTE.murs[y][x] === '#';
   const libre = (x, y) => { const r = .28; for (const [a, b] of [[-r, -.18], [r, -.18], [-r, .2], [r, .2]]) if (mur(Math.floor(x + a), Math.floor(y + b))) return false; return true; };
   const charge = s => new Promise((ok, non) => { const i = new Image(); i.onload = () => ok(i); i.onerror = non; i.src = s + '?v=' + APP_VERSION; });
   async function prepare() {
     [img.sol, img.dessus, img.gens] = await Promise.all(['img/carte.png', 'img/dessus.png', 'img/gens.png'].map(charge));
-    gens = Donnees.PASSANTS.map(p => ({ p, x: p.x + .5, y: p.y + .5, d: 'b', t: 1000 + Math.random() * 3000, n: 0, m: 0 })).concat([{ p: { i: 'senou', lieu: 'porte', r: 0, x: 26, y: 24 }, x: 26.5, y: 25.3, d: 'b', t: 1e12, n: 0, m: 0 }]);
+    gens = Donnees.PASSANTS.map(p => ({ p, x: p.x + .5, y: p.y + .5, d: 'b', t: 1000 + Math.random() * 3000, n: 0, m: 0 })).concat([['senou', 'porte', 26.5, 25.3], ['jardinier', 'bassin', 9.6, 23.4], ['marchand', 'marche', 39.6, 21.3]].map(([i, lieu, x, y]) => ({ p: { i, lieu, r: 0, x, y }, x, y, d: 'b', t: 1e12, n: 0, m: 0 })));
   }
   function taille() { const d = window.devicePixelRatio || 1, w = innerWidth, v = innerHeight; ech = Math.max(1, Math.round(d * Math.max(1.7, Math.min(3, Math.min(w, v) / 290)))); W = Math.ceil(w * d / ech); H = Math.ceil(v * d / ech); cv.width = W; cv.height = H; cv.style.width = W * ech / d + 'px'; cv.style.height = H * ech / d + 'px'; cx.imageSmoothingEnabled = false; }
   const cam = () => { const f = (c, v, m) => m <= v ? (m - v) / 2 : Math.max(0, Math.min(m - v, c - v / 2)); return [Math.round(f(h.x * T, W, CARTE.l * T)), Math.round(f(h.y * T - 16, H, CARTE.h * T))]; };
@@ -53,7 +53,7 @@ var Carte = (function () {
     const L = gens.map(g => [g.y, g.p.i, g.x, g.d, g.m, !!g.v]); L.push([h.y, 'nakht', h.x, h.d, h.m, h.va]); L.sort((p, q) => p[0] - q[0]); for (const [y, n, x, d, m, v] of L) lutin(n, x, y, d, m, v);
     cx.drawImage(img.dessus, 0, 0); feux(); portes(); cx.restore();
   }
-  function portes() { for (const n of ['archives', 'porte']) { const c = porteDe(n), y = Math.round(c[1] * T - (n === 'porte' ? 62 : 62) + Math.sin(tps / 320) * 2), x = Math.round(c[0] * T); cx.fillStyle = '#1c1024'; cx.beginPath(); cx.moveTo(x - 7, y - 1); cx.lineTo(x + 7, y - 1); cx.lineTo(x, y + 8); cx.fill(); cx.fillStyle = '#F08A4B'; cx.beginPath(); cx.moveTo(x - 5, y); cx.lineTo(x + 5, y); cx.lineTo(x, y + 6); cx.fill(); } }
+  function portes() { for (const n of Object.keys(Donnees.LIEUX)) { const c = porteDe(n), y = Math.round(c[1] * T - (n === 'porte' ? 62 : 62) + Math.sin(tps / 320) * 2), x = Math.round(c[0] * T); cx.fillStyle = '#1c1024'; cx.beginPath(); cx.moveTo(x - 7, y - 1); cx.lineTo(x + 7, y - 1); cx.lineTo(x, y + 8); cx.fill(); cx.fillStyle = '#F08A4B'; cx.beginPath(); cx.moveTo(x - 5, y); cx.lineTo(x + 5, y); cx.lineTo(x, y + 6); cx.fill(); } }
   function tic(ms) {
     requestAnimationFrame(tic); const dt = Math.min(50, ms - (last || ms)); last = ms; if (!actif) return; tps += dt; pasGens(dt); h.va = false;
     if (!App.occupe()) {

@@ -15,6 +15,7 @@ FICHES = {
  'scribe': dict(peau='hale', chev=r('#1c1628', m=.3), coupe='court', habit=r('#efe6cc'), pagne=True, ceint='#2f8f94', sand=r('#6a4a2c'), sac='#6a3f28'),
  'garde': dict(peau='brun', chev=r('#1c1628', m=.3), coupe='court', habit=r('#e8dcc0'), pagne=True, ceint='#b5443a', sand=r('#6a4a2c'), canne=True, bande='#b5443a'),
  'servante': dict(peau='brun', chev=r('#241a24', m=.3), coupe='chignon', habit=r('#d9c39a'), longue=True, ceint='#7a4a2c', sand=r('#6a4a2c')),
+ 'marchand': dict(peau='hale', chev=r('#1c1628', m=.3), coupe='court', habit=r('#a8404a'), longue=True, barbe=True, ceint='#e0b24a', bande='#e8d0a0', sand=r('#6a4a2c')),
 }
 def perso(f, d, p):
     """d : b (face), h (dos), d (profil droit) ; p : 0 repos, 1 et 2 marche"""

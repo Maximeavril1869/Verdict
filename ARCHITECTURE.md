@@ -62,13 +62,15 @@ Toutes les applications du compte partagent la même origine GitHub Pages. `sw.j
 
 Pas de zoom au double appui : style et garde dans le `<head>` de chaque page.
 
-## Version « en balade » (essai, 1.2.0)
+## Version « en balade » (jeu principal depuis la 2.0.0)
 
 Dossier autonome `balade/`, servi par le même `sw.js`. Aucune bibliothèque.
 
 | Chemin | Rôle |
 |---|---|
 | `balade/js/donnees.js` | Contenu : pièces, dialogues, lieux, observations, déductions, coffret, passants. Syntaxe des conditions et effets en tête de fichier |
+| `balade/js/affaire.js` | Suite du contenu : reprend interrogatoires, pièces et accusation de `saisons/s1/affaire1.js`, ajoute rencontres, lieux, observations, déductions, épilogues |
+| `balade/js/verdict.js` | Page « Accuser » et verdict (contrôle par `js/core.js`, solution en empreintes) |
 | `balade/js/etat.js` | État de partie et règles, sans interface (testé avec Node) ; `localStorage` `verdict-balade:v1` |
 | `balade/js/carte.js` | Vue de dessus : canevas, chemin en huit directions, passants |
 | `balade/js/lieu.js` | Vue de côté : SVG, marche, zones à examiner, caméra |
@@ -83,3 +85,6 @@ Dossier autonome `balade/`, servi par le même `sw.js`. Aucune bibliothèque.
 
 Ajouter un lieu : une fonction dans `lieux.py`, une entrée dans `LIEUX` et ses nœuds dans `donnees.js`, retirer la porte de `FERMES`, ajouter les images à `sw.js`.
 La version est à changer à trois endroits, contrôlés par les tests : `js/app.js`, `balade/index.html`, `sw.js`.
+
+Personnages : `rencontre(id, …)` dans `affaire.js` crée les nœuds `<id>_debut`, `_hub`, `_retour`, `_muet`, `_fin` ; un fait `<id>_ferme` coupe définitivement le dialogue. `<id>_sur_<pièce>` est joué une fois après une confrontation.
+L'ancien jeu par écrans (`js/app.js`, `css/`) ne sert plus que d'accueil et à finir une partie en cours.

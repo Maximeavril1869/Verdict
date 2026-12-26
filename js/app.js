@@ -3,7 +3,7 @@
   'use strict';
 
   var Core = window.VCore, SEASONS = window.VERDICT_SEASONS, $app = document.getElementById('app');
-  var APP_VERSION = '1.2.0';
+  var APP_VERSION = '2.0.0';
   var LS = 'verdict:v1:';
 
   /* ───────────── utilitaires ───────────── */
@@ -148,10 +148,18 @@
             btns.push(h('button', { class: 'btn', text: 'Revoir', onclick: function () { openCase(af, false); } }));
             btns.push(h('button', { class: 'btn gold', text: 'Rejouer', onclick: function () { confirmBox('Rejouer cette affaire ?', 'Ta progression sera effacée. Les indices seront désactivés pour ce nouvel essai.', 'Rejouer', function () { loadCase(af, function (d) { CASE = d; S = newState(d.id); S.replay = true; var m = caseMeta(d.id); S.attempts = m.attempts || 0; openCaseWithState(af); }); }); } }));
           }
+          if (af.balade) {
+            var bal = null; try { bal = JSON.parse(localStorage.getItem('verdict-balade:v1')); } catch (e) { /* rien */ }
+            var deb = bal && bal.f && bal.f.intro, bf = deb && bal.fin;
+            sec.appendChild(h('div', { class: 'case-card' },
+              h('div', null, h('h3', { text: af.titre }), h('div', { class: 'meta', text: af.lieu + ' · ' + af.epoque }), h('div', { style: 'margin-top:6px' }, h('span', { class: 'chip ' + (bf ? (bal.fin.issue === 'victoire' ? 'ok' : 'bad') : deb ? 'run' : ''), text: bf ? (bal.fin.issue === 'victoire' ? 'Résolue' : 'Échec') : deb ? 'En cours' : 'Nouvelle' }))),
+              h('button', { class: 'btn gold', text: bf ? 'Revoir' : deb ? 'Reprendre' : 'Commencer', onclick: function () { location.href = af.balade; } })));
+            if (!saved || fini || !count(saved.found)) { sec.appendChild(h('div', { class: 'case-card soon', style: 'margin-top:10px' }, h('div', null, h('h3', { text: 'Prochaine affaire' }), h('div', { class: 'meta', text: 'À écrire.' })))); return; }
+            af = { id: af.id, titre: 'Ancienne version (partie en cours)', lieu: af.lieu, epoque: af.epoque, src: af.src };
+          }
           sec.appendChild(h('div', { class: 'case-card' },
             h('div', null, h('h3', { text: af.titre }), h('div', { class: 'meta', text: af.lieu + ' · ' + af.epoque }), h('div', { style: 'margin-top:6px' }, statusChip(af.id))),
             h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end' }, btns)));
-          if (af.id === 's1a1') sec.appendChild(h('div', { class: 'case-card', style: 'margin-top:10px' }, h('div', null, h('h3', { text: 'En balade (essai)' }), h('div', { class: 'meta', text: 'La même affaire, à pied dans le temple. Deux lieux ouverts pour l’instant.' })), h('button', { class: 'btn gold', text: 'Entrer', onclick: function () { location.href = 'balade/index.html'; } })));
           sec.appendChild(h('div', { class: 'case-card soon', style: 'margin-top:10px' }, h('div', null, h('h3', { text: 'Prochaine affaire' }), h('div', { class: 'meta', text: 'À écrire.' }))));
         });
       }

@@ -221,6 +221,6 @@ for A in (F, D): A[..., :3] = np.clip(A[..., :3] * K, 0, 255).astype(np.uint8)
 feux = [[(x + .5) * T, (y + 1) * T - 20] for x, y in ((20, 14), (26, 14), (20, 18), (26, 18), (21, 33), (24, 33))]
 Image.fromarray(F).quantize(255, dither=0).save(os.path.join(BAL, 'img/carte.png'), optimize=True)
 Image.fromarray(D, 'RGBA').quantize(255, dither=0).save(os.path.join(BAL, 'img/dessus.png'), optimize=True)
-bloque[41, :] = 1; PORTES['porte'] = [29, 24]
+bloque[41, :] = 1; PORTES['porte'] = [29, 24]; PORTES['bassin'] = [8, 24]; PORTES['marche'] = [38, 21]
 json_ = json.dumps(dict(l=LC, h=HC, murs=[''.join('#' if v else '.' for v in l) for l in bloque], portes=PORTES, feux=feux), ensure_ascii=False)
 open(os.path.join(BAL, 'js/carte_data.js'), 'w').write('/* Produit par auteur/balade/carte.py */\nvar CARTE = ' + json_ + ';\n'); print(PORTES); print('\n'.join(''.join('#' if v else '.' for v in l) for l in bloque))
