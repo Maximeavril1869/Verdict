@@ -3,7 +3,7 @@
   'use strict';
 
   var Core = window.VCore, SEASONS = window.VERDICT_SEASONS, $app = document.getElementById('app');
-  var APP_VERSION = '1.1.2';
+  var APP_VERSION = '1.2.0';
   var LS = 'verdict:v1:';
 
   /* ───────────── utilitaires ───────────── */
@@ -151,6 +151,7 @@
           sec.appendChild(h('div', { class: 'case-card' },
             h('div', null, h('h3', { text: af.titre }), h('div', { class: 'meta', text: af.lieu + ' · ' + af.epoque }), h('div', { style: 'margin-top:6px' }, statusChip(af.id))),
             h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end' }, btns)));
+          if (af.id === 's1a1') sec.appendChild(h('div', { class: 'case-card', style: 'margin-top:10px' }, h('div', null, h('h3', { text: 'En balade (essai)' }), h('div', { class: 'meta', text: 'La même affaire, à pied dans le temple. Deux lieux ouverts pour l’instant.' })), h('button', { class: 'btn gold', text: 'Entrer', onclick: function () { location.href = 'balade/index.html'; } })));
           sec.appendChild(h('div', { class: 'case-card soon', style: 'margin-top:10px' }, h('div', null, h('h3', { text: 'Prochaine affaire' }), h('div', { class: 'meta', text: 'À écrire.' }))));
         });
       }

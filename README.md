@@ -12,6 +12,10 @@ Application web installable (PWA), pensée pour iPad Pro 11" (paysage et portrai
 - Trois indices optionnels. Rejeu possible sans indice.
 - Le bouton « Signaler une incohérence » prépare un rapport à me transmettre.
 
+## En balade (essai)
+
+Depuis l’accueil, « En balade (essai) » : la même affaire, à pied dans le temple. On touche l’endroit où aller, ou on garde le doigt posé.
+
 ## Installer sur iPad / iPhone
 
 1. Ouvre l'adresse du jeu dans Safari.

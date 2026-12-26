@@ -4,7 +4,7 @@ Journal des opérations, du plus récent au plus ancien. À relire pour savoir o
 
 ## État actuel
 
-- Version en ligne : **1.0.3**
+- Version en ligne : **1.2.0** (jeu d’origine + essai « en balade »)
 - Saison 1 (Antiquité) : 1 affaire, *Le scellé de Ptah* (Memphis, vers 1254 av. J.-C.). Saisons 2 à 6 : à écrire.
 - En attente de retours de test sur les interrogatoires (voir « Points ouverts »).
 
@@ -43,3 +43,24 @@ Journal des opérations, du plus récent au plus ancien. À relire pour savoir o
 ## 2026-12-26 — 1.1.2 : plus de zoom au double appui
 
 - Correction : un double appui zoomait l’écran sur iPhone. `touch-action: manipulation` posé sur tous les éléments, et garde sur `touchend` (le second appui est rejoué en clic).
+
+## 2026-12-26 — 1.2.0 : essai « en balade »
+
+Demande de Maxime : enquêter en se déplaçant, à la Blacksad. Il n'a pas terminé *Le scellé de Ptah* : **ne jamais lui dévoiler la solution**.
+
+Décisions :
+- L'affaire de Memphis est convertie et enrichie ; à terme la version en balade **remplace** la version par écrans (gardée tant que la conversion n'est pas complète).
+- On se déplace sur une carte vue de dessus (pixels) ; on visite un lieu et on dialogue dans un décor peint vu de côté, avec grands portraits.
+- Enquêteur : Nakht, un homme, ancien scribe du tribunal déchu ; son rapport a envoyé un innocent, Iry, aux carrières. Les choix font évoluer son caractère (compassion, rigueur, dureté).
+- Les choix sont définitifs, mais l'affaire reste toujours résoluble. Observation de visages, déductions entre pièces, énigmes d'objets. Pas de filature.
+
+Fait (dossier `balade/`) :
+- Carte complète du temple, 11 passants, 10 portes dont 2 ouvertes : la porte (Senou) et les archives (Pentaour).
+- Dialogues à conséquences, 2 observations, 5 déductions sans correction (le joueur conclut, le jeu ne dit pas si c'est juste), coffret à quatre disques, carnet, notes, sons synthétisés, sauvegarde automatique.
+- Écart avec l'affaire d'origine : l'éclat de calcaire est maintenant dans le coffret ; le bouchon n'apparaît qu'après avoir vu le repas.
+
+Vérifié : `node --test tests/balade.test.js` (9 sur 9) ; `tests/balade_e2e.py`, essai joué en entier sur iPad (paysage, portrait) et iPhone (portrait, paysage).
+Non vérifié : vrai appareil, écoute des sons.
+
+À suivre, après validation de l'essai par Maxime :
+- Lieux restants : réserve à bière, maison des scribes, jardin du lac ; personnages Pa, Dedi, Hori, Néferet, Khay, Mérou, Abi ; accusation et fins ; puis remplacement de l'ancienne version.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verdict · en balade</title>
+<meta name="theme-color" content="#1C1814">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Verdict">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<script>window.APP_VERSION = '1.2.0';</script>
+<script>
+/* Pas de zoom au double appui ni au pincement. */
+document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+document.addEventListener('dblclick', function (e) { e.preventDefault(); });
+</script>
+</head>
+<body>
+<canvas id="carte" hidden></canvas>
+<div id="lieu" hidden></div>
+<div id="bulle" hidden></div>
+<div id="voile"></div>
+<div id="hud" hidden><div id="nom"></div><div class="btns"><button id="chercher" hidden>Chercher</button><button id="carnetB">Carnet</button><button id="deducB">Déductions</button><button id="sortir" hidden>Sortir</button></div></div>
+<div id="dialogue" hidden></div>
+<div id="plein" hidden></div>
+<div id="carnet" hidden></div>
+<div id="bandeau" hidden role="status"></div>
+<div id="titre"><div id="portrait"></div><div class="t"><small>Saison 1 · L’Antiquité</small><h1>Le scellé de Ptah</h1><p>Memphis, vers 1254 av. J.-C. Une enquête de Nakht.</p><p id="charge">Chargement…</p><div id="menuT" hidden><button id="reprendre" class="gros">Reprendre</button><button id="nouveau">Commencer</button><a href="../">Retour à Verdict</a></div><small id="ver"></small></div></div>
+<script src="js/carte_data.js"></script>
+<script src="js/donnees.js"></script>
+<script src="js/etat.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/son.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/carnet.js"></script>
+<script src="js/carte.js"></script>
+<script src="js/lieu.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

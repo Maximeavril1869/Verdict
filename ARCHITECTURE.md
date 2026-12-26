@@ -61,3 +61,25 @@ Toutes les applications du compte partagent la même origine GitHub Pages. `sw.j
 ## Tactile
 
 Pas de zoom au double appui : style et garde dans le `<head>` de chaque page.
+
+## Version « en balade » (essai, 1.2.0)
+
+Dossier autonome `balade/`, servi par le même `sw.js`. Aucune bibliothèque.
+
+| Chemin | Rôle |
+|---|---|
+| `balade/js/donnees.js` | Contenu : pièces, dialogues, lieux, observations, déductions, coffret, passants. Syntaxe des conditions et effets en tête de fichier |
+| `balade/js/etat.js` | État de partie et règles, sans interface (testé avec Node) ; `localStorage` `verdict-balade:v1` |
+| `balade/js/carte.js` | Vue de dessus : canevas, chemin en huit directions, passants |
+| `balade/js/lieu.js` | Vue de côté : SVG, marche, zones à examiner, caméra |
+| `balade/js/dialogue.js` | Dialogues, observation d'un visage, coffret |
+| `balade/js/figures.js` | Personnages vectoriels : `profils` (lieux) et `bustes` (portraits, humeurs) |
+| `balade/js/carnet.js`, `son.js`, `app.js` | Carnet, sons, enchaînement |
+| `balade/js/carte_data.js`, `balade/img/` | **Produits** : ne pas modifier à la main |
+| `auteur/balade/carte.py` | Peint `carte.png`, `dessus.png`, écrit `carte_data.js` |
+| `auteur/balade/persos.py` | Planche `gens.png` ; `pix.py` : atelier de dessin repris d'Oracle |
+| `auteur/balade/lieux.py` | Décors peints `l_<lieu>.webp` (SVG rendu par Chrome) |
+| `tests/` | `balade.test.js` (logique), `balade_e2e.py` (parties complètes) |
+
+Ajouter un lieu : une fonction dans `lieux.py`, une entrée dans `LIEUX` et ses nœuds dans `donnees.js`, retirer la porte de `FERMES`, ajouter les images à `sw.js`.
+La version est à changer à trois endroits, contrôlés par les tests : `js/app.js`, `balade/index.html`, `sw.js`.
